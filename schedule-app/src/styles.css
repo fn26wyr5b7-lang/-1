@@ -1,0 +1,5939 @@
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f4f6f8;
+  --text: #1a2430;
+  --muted: #64707c;
+  --border: #e2e7ec;
+  --accent: #a9822a;
+  --accent-soft: #f6ecc9;
+  --accent-ink: #ffffff;
+  --track: #e4e9ee;
+  --danger: #d1495b;
+  --good: #3f9142;
+  --warn: #e08a1e;
+  --warn-ink: #9a5b00;
+  --shadow: 0 1px 3px rgba(20, 30, 45, 0.08), 0 4px 16px rgba(20, 30, 45, 0.06);
+  --radius: 16px;
+  --tabbar-h: 62px;
+  --maxw: 520px;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f141a;
+  --surface: #1a212a;
+  --surface-2: #232c37;
+  --text: #e6ebf0;
+  --muted: #93a0ad;
+  --border: #2b3540;
+  --accent: #e0c15a;
+  --accent-soft: #332a12;
+  --accent-ink: #0f141a;
+  --track: #2b3540;
+  --danger: #e06b7b;
+  --good: #7bc350;
+  --warn: #e0a13e;
+  --warn-ink: #f0c078;
+  /* A black shadow barely reads against an already-near-black page, so dark
+     mode leans on a faint inset top highlight instead — catching a hint of
+     light along a card's upper edge is what actually communicates "raised"
+     here, the outer shadow layers alone were doing almost nothing. */
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 1px 3px rgba(0, 0, 0, 0.3),
+    0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Color schemes (Pro) -------------------------------------------------
+   Each scheme overrides just the accent pair per light/dark mode; the rest
+   of the palette (surfaces, text, danger/good/warn) stays consistent so the
+   app never looks "broken", only re-tinted. */
+:root[data-theme='light'][data-scheme='emerald'] { --accent: #0f8f72; --accent-soft: #e1f3ee; }
+:root[data-theme='dark'][data-scheme='emerald']  { --accent: #3ecfa8; --accent-soft: #12352c; }
+
+:root[data-theme='light'][data-scheme='ocean'] { --accent: #1f6fb0; --accent-soft: #e2eef7; }
+:root[data-theme='dark'][data-scheme='ocean']  { --accent: #4fa8e0; --accent-soft: #14293a; }
+
+:root[data-theme='light'][data-scheme='sunset'] { --accent: #d9601f; --accent-soft: #fbe8dd; }
+:root[data-theme='dark'][data-scheme='sunset']  { --accent: #f0864a; --accent-soft: #3a2415; }
+
+:root[data-theme='light'][data-scheme='grape'] { --accent: #7c4fd1; --accent-soft: #ede6fa; }
+:root[data-theme='dark'][data-scheme='grape']  { --accent: #a685e8; --accent-soft: #2a2140; }
+
+:root[data-theme='light'][data-scheme='rose'] { --accent: #c23d6b; --accent-soft: #fbe4ec; }
+:root[data-theme='dark'][data-scheme='rose']  { --accent: #e879a8; --accent-soft: #3a1d28; }
+
+:root[data-theme='light'][data-scheme='forest'] { --accent: #2f7d3a; --accent-soft: #e3f2e4; }
+:root[data-theme='dark'][data-scheme='forest']  { --accent: #5cb85c; --accent-soft: #1d321f; }
+
+:root[data-theme='light'][data-scheme='slate'] { --accent: #46586b; --accent-soft: #e7ebef; }
+:root[data-theme='dark'][data-scheme='slate']  { --accent: #8fa3b8; --accent-soft: #24303c; }
+
+:root[data-theme='light'][data-scheme='berry'] { --accent: #a3306f; --accent-soft: #f6e2ec; }
+:root[data-theme='dark'][data-scheme='berry']  { --accent: #d9679f; --accent-soft: #35202b; }
+
+:root[data-theme='light'][data-scheme='crimson'] { --accent: #c0392b; --accent-soft: #fbe6e3; }
+:root[data-theme='dark'][data-scheme='crimson']  { --accent: #f08578; --accent-soft: #3a1f1c; }
+
+:root[data-theme='light'][data-scheme='wine'] { --accent: #8c2f43; --accent-soft: #f7e3e8; }
+:root[data-theme='dark'][data-scheme='wine']  { --accent: #e0788f; --accent-soft: #38202a; }
+
+:root[data-theme='light'][data-scheme='clay'] { --accent: #9c5b3c; --accent-soft: #f8e9e1; }
+:root[data-theme='dark'][data-scheme='clay']  { --accent: #e0a07d; --accent-soft: #352520; }
+
+:root[data-theme='light'][data-scheme='olive'] { --accent: #6d7d24; --accent-soft: #eff2df; }
+:root[data-theme='dark'][data-scheme='olive']  { --accent: #bccb72; --accent-soft: #2a2e14; }
+
+:root[data-theme='light'][data-scheme='teal'] { --accent: #0d8a9e; --accent-soft: #e0f1f4; }
+:root[data-theme='dark'][data-scheme='teal']  { --accent: #4fc6dc; --accent-soft: #12313a; }
+
+:root[data-theme='light'][data-scheme='indigo'] { --accent: #4b56c9; --accent-soft: #e7e9fb; }
+:root[data-theme='dark'][data-scheme='indigo']  { --accent: #939bf0; --accent-soft: #1f2246; }
+
+:root[data-theme='light'][data-scheme='plum'] { --accent: #6b3b7a; --accent-soft: #f0e7f4; }
+:root[data-theme='dark'][data-scheme='plum']  { --accent: #c090d4; --accent-soft: #2d1f36; }
+
+:root[data-theme='light'][data-scheme='charcoal'] { --accent: #3d4348; --accent-soft: #e9eaeb; }
+:root[data-theme='dark'][data-scheme='charcoal']  { --accent: #a3adb5; --accent-soft: #252a2e; }
+
+/* --- Pastels -------------------------------------------------------------
+   Softer, dustier hues than the set above. Note these are muted rather than
+   pale: --accent is used as a *text* colour in about thirty places, so a
+   true pastel light enough to look washed on a button would be unreadable
+   as type on white. The pastel character therefore comes from low
+   saturation plus a genuinely pale --accent-soft tint, while --accent stays
+   deep enough to read. Every one of these clears the contrast the existing
+   schemes already set (the default gold is the floor at 3.55:1 on white).
+   Dark mode is where they get to be properly airy — the ink on an accent
+   background is near-black there, so a light accent is both prettier and
+   higher contrast. */
+:root[data-theme='light'][data-scheme='lavender'] { --accent: #7a68b8; --accent-soft: #eceafa; }
+:root[data-theme='dark'][data-scheme='lavender']  { --accent: #c3b4ef; --accent-soft: #272041; }
+
+:root[data-theme='light'][data-scheme='blush'] { --accent: #c06b83; --accent-soft: #fbe7ec; }
+:root[data-theme='dark'][data-scheme='blush']  { --accent: #f0a8bb; --accent-soft: #3a2029; }
+
+:root[data-theme='light'][data-scheme='sage'] { --accent: #5f8a63; --accent-soft: #e6f0e6; }
+:root[data-theme='dark'][data-scheme='sage']  { --accent: #a7c9a4; --accent-soft: #1e2c20; }
+
+:root[data-theme='light'][data-scheme='sky'] { --accent: #4f8bb5; --accent-soft: #e5eff7; }
+:root[data-theme='dark'][data-scheme='sky']  { --accent: #94c6e6; --accent-soft: #182b39; }
+
+:root[data-theme='light'][data-scheme='apricot'] { --accent: #b8703c; --accent-soft: #fbeade; }
+:root[data-theme='dark'][data-scheme='apricot']  { --accent: #f2b585; --accent-soft: #38271a; }
+
+:root[data-theme='light'][data-scheme='seafoam'] { --accent: #4e938c; --accent-soft: #e2f1ee; }
+:root[data-theme='dark'][data-scheme='seafoam']  { --accent: #8fd0c6; --accent-soft: #173230; }
+
+* {
+  box-sizing: border-box;
+  /* Kill the browser's own tap-highlight rectangle everywhere — every
+     tappable surface gets its own themed :active feedback instead (see
+     .event-block, .month-cell, .task-check, .theme-checkbox-input, etc.). */
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* The canvas behind the app. Without this, <html> is transparent and the very
+   first paint of a launch is the browser's default white — a flash of white
+   before body's background lands, which on a dark theme is glaring.
+   `color-scheme` tells the browser to use the matching default canvas,
+   scrollbars and form controls too. */
+html {
+  background: var(--bg);
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  /* Text in an installed app is interface, not a document. Left selectable,
+     every tap that lands slightly long on a word puts the OS selection
+     handles and a "Search Google for…" bar on screen — over a contact's
+     name, an event title, a tab label. Native apps don't do that, and this
+     is one of the clearest tells that a PWA isn't one.
+
+     Suppressed here rather than on the handful of gesture surfaces that
+     already did it individually, because the problem was never specific to
+     those. Re-enabled below for the places where selecting text is the
+     point: fields you type in, and anything opted in with `.selectable`. */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Typing, editing and copying your own content all still work normally. */
+input,
+textarea,
+[contenteditable],
+.selectable,
+.selectable * {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Crossfade the theme/color-scheme switch instead of an instant snap.
+   Scoped to body and the main surface containers (not a blanket * rule) so
+   it doesn't fight the many existing per-element transitions elsewhere.
+
+   Gated behind `html.theme-ready`, which the boot script in index.html adds
+   one frame after it has resolved the stored theme. Without that gate the
+   crossfade also animates the *initial* application of the theme, so every
+   single launch on a dark device was a quarter-second fade from white to
+   black — turning a one-frame flash into something you actually watch. */
+html.theme-ready :is(
+    body,
+    .app,
+    .detail-section,
+    .summary-card,
+    .agenda-day,
+    .contact-row,
+    .task-row,
+    .note-card,
+    .goal-card,
+    .search-result-row
+  ) {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* --- App shell ---------------------------------------------------------- */
+.app {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  min-height: 100%;
+  background: var(--bg);
+  position: relative;
+}
+
+.app-main {
+  padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 8px);
+}
+
+.page {
+  padding: 0 16px 24px;
+}
+/* The transition animates the page's *children*, not the page itself.
+   Anything with a transform becomes the containing block for its
+   position: fixed descendants, so while this ran on .page the floating +
+   button was anchored to the page box rather than the viewport — it hung in
+   mid-screen for the whole 420ms and snapped to the bottom the instant the
+   transform lifted. Worst on a short page, where "the bottom of the page" is
+   the middle of the screen. Moving it one level down leaves .page
+   untransformed throughout; each child still rises and fades together, so
+   the transition looks the same. A transform on the fixed element itself is
+   harmless — only an *ancestor's* transform moves the goalposts.
+
+   Deliberately a bare `.page > *` and not something more specific: several
+   children (.detail-section, .select-bar, .conflict-list) carry their own
+   entrance animations further down this file, and at equal specificity
+   those keep winning on source order. Adding a :not() chain here would
+   raise the specificity enough to silently cancel all of them. */
+.page > * {
+  animation: page-in 0.42s cubic-bezier(0.16, 0.8, 0.24, 1);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Page-to-page transition: a gentle fade + rise, distinct from the smaller
+   card entrance animation so switching tabs reads as a real transition. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The map is its own full-bleed page (no .page wrapper) — give it a matching
+   transition so it doesn't feel like the odd one out. Same containing-block
+   rule as above: the animation goes on the canvas, never on .map-page, or
+   every fixed control floating over the map moves with it. */
+.map-page > * {
+  animation: page-in 0.42s cubic-bezier(0.16, 0.8, 0.24, 1);
+}
+/* The floating buttons sit still. They're anchored to the viewport, not to
+   the page, so sliding them in with the content only re-creates a smaller
+   version of the thing being fixed here — the button is meant to be the one
+   thing that doesn't move between pages.
+
+   A separate reset rather than a :not() chain on the rule above: a :not()
+   would raise that selector's specificity above .detail-section,
+   .select-bar and .conflict-list, silently cancelling the entrance
+   animations they set for themselves further down this file. */
+.page > .fab,
+.page > .expandable-fab,
+.map-page > .fab {
+  animation: none;
+}
+
+/* --- Header ------------------------------------------------------------- */
+.page-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(var(--bg) 78%, transparent);
+  padding: max(12px, env(safe-area-inset-top, 0px)) 0 8px;
+}
+
+.page-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+.page-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-head h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Brand (logo + title) */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* The mark as a home button. Stripped back to just the logo — the tap target
+   is padded out to a comfortable size with a negative margin so it stays
+   easy to hit without shifting the header's layout by a pixel. */
+.brand-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  margin: -7px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.13s cubic-bezier(0.2, 0, 0.2, 1), background-color 0.15s ease;
+}
+.brand-home:active {
+  transform: scale(0.9);
+  background: var(--surface-2);
+}
+.logo {
+  display: inline-flex;
+  flex: none;
+  border-radius: 22%;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(20, 30, 45, 0.18);
+}
+.logo svg {
+  display: block;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-weight: 650;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger);
+  border-color: transparent;
+}
+.btn.full {
+  width: 100%;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.today-btn {
+  margin-left: auto;
+  flex: none;
+  /* 30px was under the 44px comfortable-tap floor and read as an
+     afterthought next to the segmented control it sits beside. */
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #e0a020;
+  cursor: pointer;
+}
+.today-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.today-btn:active {
+  transform: scale(0.92);
+}
+.icon-btn:active {
+  background: var(--surface-2);
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 13px;
+}
+.center-pad {
+  text-align: center;
+  padding: 32px 12px;
+}
+
+/* --- Home: empty state (every tile hidden) --------------------------------- */
+.page-fill {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom, 0px));
+}
+.home-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: var(--muted);
+  animation: desertSceneIn 0.5s cubic-bezier(0.16, 0.8, 0.24, 1) both;
+}
+.desert-empty-svg {
+  width: 168px;
+  height: auto;
+  overflow: visible;
+}
+.desert-moon-icon {
+  display: none;
+}
+[data-theme='dark'] .desert-sun-icon {
+  display: none;
+}
+[data-theme='dark'] .desert-moon-icon {
+  display: block;
+}
+.desert-tumbleweed-track {
+  animation: desertTumbleRoll 5s linear infinite;
+}
+.desert-tumbleweed-bounce {
+  transform-origin: 0 0;
+  animation: desertTumbleBounce 0.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.desert-tumbleweed-spin {
+  transform-origin: 0 0;
+  animation: desertTumbleSpin 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes desertSceneIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes desertTumbleRoll {
+  0% {
+    transform: translate(-16px, 88px);
+  }
+  100% {
+    transform: translate(216px, 88px);
+  }
+}
+@keyframes desertTumbleBounce {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  45% {
+    transform: translateY(-6px) scaleX(0.95) scaleY(1.07);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+  92% {
+    transform: translateY(0) scaleX(1.08) scaleY(0.9);
+  }
+}
+@keyframes desertTumbleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-empty-state {
+    animation: none;
+  }
+  .desert-tumbleweed-track,
+  .desert-tumbleweed-bounce,
+  .desert-tumbleweed-spin {
+    animation: none;
+  }
+}
+
+/* --- Swipe to delete ------------------------------------------------------- */
+.swipe-row {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+/* The strip revealed behind a row. Which edge it hugs follows the drag:
+   pulling the row right uncovers the left edge, so the action sits there. */
+.swipe-row-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.swipe-row-bg--end {
+  justify-content: flex-end;
+}
+.swipe-row-bg--start {
+  justify-content: flex-start;
+}
+.swipe-row-icon {
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+}
+.swipe-row-content {
+  position: relative;
+  background: var(--surface);
+  /* Let the browser keep handling native vertical scroll through this row;
+     only horizontal movement is ours to interpret as a swipe. Without this
+     the browser's default touch handling can decide partway through a drag
+     that it might be a scroll and cancel the gesture out from under us. */
+  touch-action: pan-y;
+  transition: transform 0.18s ease;
+}
+.swipe-row-content--removing {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0;
+}
+
+/* --- List row enter animation ---------------------------------------------- */
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Applied to list *items* (not the inner row) so the whole row — including
+   the swipe-to-delete backdrop behind it — cascades in as one piece, and so
+   a single stagger rule below can drive every list.
+   `backwards`, never `both`: a forwards fill would keep asserting
+   `transform: none` after the animation ends, which outranks the :active
+   press transforms further down and would silently kill them. */
+.contact-list > li,
+.task-list > li,
+.reminder-list > li,
+.nudge-list > li,
+.place-list > li,
+.mini-events > li,
+.route-list > li,
+.notes-grid > .note-card,
+.goal-group > .goal-card {
+  animation: rowIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Lists cascade instead of appearing as one slab — the clearest signal that
+   a screen was composed rather than dumped. Capped at ~8 so a long list
+   never makes the user wait on a queue. */
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(1) { animation-delay: 0ms; }
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(2) { animation-delay: 42ms; }
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(3) { animation-delay: 84ms; }
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(4) { animation-delay: 126ms; }
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(5) { animation-delay: 168ms; }
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(6) { animation-delay: 205ms; }
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(7) { animation-delay: 238ms; }
+:is(.contact-list, .task-list, .reminder-list, .nudge-list, .place-list, .mini-events, .route-list, .notes-grid, .goal-group) > *:nth-child(n + 8) { animation-delay: 265ms; }
+
+/* --- Toast ---------------------------------------------------------------- */
+@keyframes toastIn {
+  from {
+    transform: translate(-50%, 12px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  transform: translate(-50%, 0);
+  width: calc(100% - 32px);
+  max-width: calc(var(--maxw) - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  /* Above .map-fab (500), which has to outrank Leaflet's own panes — at the
+     old 200 the FAB sat on top of the toast's right-hand end and swallowed
+     taps on Undo, so a deleted pin couldn't be undone from the map at all.
+     Still below the modal layer (1000+), so a sheet covers it as before. */
+  z-index: 700;
+  animation: toastIn 0.22s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  /* Draggable away in any direction (see data/toast.jsx) — without this, a
+     vertical drag on the toast also scrolls the page underneath it. */
+  touch-action: none;
+}
+.toast--closing {
+  opacity: 0;
+  transform: translate(-50%, 12px);
+}
+.toast-message {
+  font-size: 14px;
+  font-weight: 600;
+}
+.toast-action {
+  flex: none;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* --- Milestone celebration -------------------------------------------------- */
+.milestone-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.milestone-confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confettiBurst 0.9s ease-out forwards;
+}
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(320deg);
+  }
+}
+.milestone-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 26px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  animation: milestonePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: center;
+}
+.milestone-fire {
+  font-size: 34px;
+  line-height: 1;
+}
+.milestone-card strong {
+  font-size: 17px;
+}
+@keyframes milestonePop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- Tab bar ------------------------------------------------------------ */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--maxw);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: flex;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-top: 1px solid var(--border);
+  z-index: 40;
+}
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  text-decoration: none;
+}
+.tab--active {
+  color: var(--accent);
+}
+.tab svg {
+  width: 26px;
+  height: 26px;
+}
+.tab svg {
+  opacity: 0.9;
+}
+
+/* --- Week / date nav ---------------------------------------------------- */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: var(--shadow);
+}
+.week-label {
+  flex: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: var(--text);
+}
+.week-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* --- Summary card (Goals) ---------------------------------------------- */
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+  box-shadow: var(--shadow);
+}
+.summary-ring {
+  /* Scoped here rather than added to :root's own theme blocks — it only
+     exists to feed the conic-gradient below, and computing it from --accent
+     means it can't drift out of sync with a color scheme the way a second
+     hand-picked value in both theme blocks eventually would. */
+  --ring-hi: color-mix(in srgb, var(--accent) 55%, var(--accent-soft));
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  /* A soft cast of the ring's own color beneath it — the same cue a raised,
+     lit dial gives, rather than a flat disc sitting on the card. */
+  filter: drop-shadow(0 3px 7px color-mix(in srgb, var(--accent) 28%, transparent));
+}
+.summary-ring::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.summary-ring span {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+  font-size: 16px;
+}
+.summary-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.summary-meta strong {
+  font-size: 16px;
+}
+
+/* --- Goals -------------------------------------------------------------- */
+.goal-group {
+  margin-top: 18px;
+}
+.group-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 8px 4px;
+}
+.goal-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 12px 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.goal-card--done {
+  /* A ring that expands out from the card and fades — the same trick the
+     progress bar's sheen further down this file already uses to fire once
+     per completion rather than looping: `animation` only starts playing
+     when a rule actually begins applying to an element, so this plays
+     exactly when the class lands, not on every re-render while it's done. */
+  animation: goalCompletePulse 0.55s ease-out;
+  border-color: color-mix(in srgb, var(--good) 45%, var(--border));
+}
+@keyframes goalCompletePulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 45%, transparent), var(--shadow);
+  }
+  to {
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--good) 0%, transparent), var(--shadow);
+  }
+}
+.goal-info {
+  flex: 1;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  min-width: 0;
+}
+.goal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.goal-title {
+  font-weight: 650;
+  font-size: 16px;
+}
+.check-badge {
+  color: var(--good);
+  font-weight: 800;
+}
+.bell-badge {
+  font-size: 12px;
+  line-height: 1;
+}
+.streak-badge {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--warn);
+  background: var(--accent-soft);
+  border-radius: 99px;
+  padding: 3px 7px;
+  /* Matches the small lift every other tappable/notable surface on this
+     page picked up in the last pass — it was the one badge still sitting
+     perfectly flush, which read as unfinished next to the ring and the
+     stepper now both having some depth. */
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--warn) 25%, transparent);
+}
+.streak-badge--frozen {
+  color: var(--accent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+/* --- Weekly goal daily pace ---------------------------------------------- */
+.week-pace {
+  margin: -4px 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.week-pace-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.pace-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 0 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease, color 0.12s ease;
+}
+.pace-cell:active {
+  transform: scale(0.93);
+}
+.pace-cell--filled {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.pace-cell--today {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+.pace-cell--rest {
+  opacity: 0.45;
+  cursor: default;
+}
+.pace-cell-day {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pace-cell-n {
+  font-size: 13px;
+  font-weight: 700;
+}
+.week-pace-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 2px;
+  cursor: pointer;
+}
+.week-pace-note--behind {
+  color: var(--warn);
+}
+.week-pace-chevron {
+  flex: none;
+  transition: transform 0.18s ease;
+}
+.week-pace-chevron--open {
+  transform: rotate(180deg);
+}
+/* A chip, not a bare line of text — everything else under a goal card now
+   has some weight to it (the card itself, the badges, the stepper), and a
+   plain link floating directly beneath them read as unfinished by
+   comparison, like a row that hadn't been styled yet. */
+.freeze-row {
+  /* inline-flex rather than a fixed-width flex box: its container is a
+     plain block div, not a flex parent, so a block-level flex box fills
+     100% of it exactly like any other block element would — inline-flex
+     shrink-wraps to its content the same way inline-block does. */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  background: var(--accent-soft);
+  border: none;
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px 7px 10px;
+  margin: -2px 0 10px 2px;
+  cursor: pointer;
+  /* Press feedback (scale + dim) is already handled by the shared
+     .freeze-row:active rule further down this file — nothing to add here. */
+}
+/* The locked variant is an upsell, not an action available right now —
+   muted rather than accent-colored, so it doesn't compete with the chip
+   next to it (canFreeze/outOfFreezes never both show, but the same visual
+   weight as an actionable chip would still overstate what tapping it does
+   today). */
+.freeze-row--locked {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.progress-track {
+  height: 8px;
+  background: var(--track);
+  border-radius: 99px;
+  margin: 8px 0 6px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+.goal-card--done .progress-fill {
+  background: var(--good);
+}
+.goal-count {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.stepper {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.step-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  /* Flat otherwise — the only two buttons on the page you tap dozens of
+     times a day were sitting perfectly level with the card behind them. */
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.step-btn:active {
+  transform: scale(0.92);
+  box-shadow: none;
+}
+.step-btn:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+.step-btn--plus {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.history-link {
+  align-self: flex-start;
+  margin: -4px 0 4px;
+}
+
+/* --- Goal history (Pro) -------------------------------------------------- */
+.history-stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+.history-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.history-stat strong {
+  font-size: 22px;
+}
+.history-heatmap {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--track);
+}
+.heatmap-cell--met {
+  background: var(--accent);
+}
+.heatmap-cell--frozen {
+  background: color-mix(in srgb, var(--accent) 35%, var(--track));
+}
+.history-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+  margin-top: 8px;
+}
+.history-bar-col {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.history-bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--track);
+}
+.history-bar--met {
+  background: var(--accent);
+}
+.history-bar--frozen {
+  background: color-mix(in srgb, var(--accent) 35%, var(--track));
+}
+.history-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.history-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--track);
+}
+.legend-dot--met {
+  background: var(--accent);
+}
+.legend-dot--frozen {
+  background: color-mix(in srgb, var(--accent) 35%, var(--track));
+}
+
+/* --- Recurring event glyph ---------------------------------------------- */
+.repeat-glyph {
+  opacity: 0.7;
+  font-weight: 700;
+}
+.scope-note {
+  margin: -4px 0 0;
+}
+.agenda-chip .repeat-glyph {
+  margin-left: auto;
+  color: var(--accent);
+  flex: none;
+}
+
+/* --- Reconnect (People) ------------------------------------------------- */
+.reconnect {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--warn) 16%, var(--surface)), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--border));
+  border-radius: var(--radius);
+  padding: 12px 12px 14px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+.reconnect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 750;
+  font-size: 15px;
+  margin: 0 2px 10px;
+}
+.reconnect-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.reconnect-scroll::-webkit-scrollbar {
+  display: none;
+}
+.reconnect-card {
+  flex: none;
+  width: 118px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.reconnect-open {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  color: var(--text);
+}
+.avatar--sm {
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+}
+.reconnect-name {
+  font-weight: 650;
+  font-size: 14px;
+}
+.reconnect-ago {
+  font-size: 12px;
+  color: var(--warn-ink);
+  font-weight: 600;
+}
+.reconnect-log {
+  width: 100%;
+  padding: 6px 0;
+}
+.chip--alert {
+  border-color: var(--warn) !important;
+  color: var(--warn-ink) !important;
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface));
+}
+.chip--alert.chip--on {
+  background: var(--warn) !important;
+  color: #fff !important;
+}
+.overdue-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--warn);
+  border: 2px solid var(--surface);
+}
+.avatar-slot {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.overdue-tag {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--warn-ink);
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  padding: 1px 7px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+.reconnect-chip {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--warn-ink);
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+/* --- Places (contact detail) -------------------------------------------- */
+.place-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.place-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+}
+.place-emoji {
+  font-size: 20px;
+  flex: none;
+}
+.place-label {
+  font-weight: 600;
+  flex: 1;
+}
+.place-row--selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* --- Route planner --------------------------------------------------------- */
+.route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+.route-stop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.route-stop-num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.route-stop-label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.route-stop-times {
+  font-weight: 500;
+}
+/* A booked appointment the plan can't physically reach in time. Worth
+   shouting about — the whole point of the times is to catch this before
+   you're already out. */
+.route-stop--late {
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+}
+.route-stop-warn {
+  color: var(--warn);
+  font-weight: 700;
+}
+.place-go {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- Cadence controls --------------------------------------------------- */
+.cadence-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cadence-row input {
+  max-width: 90px;
+}
+.cadence-setting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+.cadence-value {
+  font-size: 16px;
+  min-width: 96px;
+  text-align: center;
+}
+.cadence-value strong {
+  font-size: 22px;
+}
+
+/* Toggle switch */
+.toggle {
+  width: 48px;
+  height: 28px;
+  border-radius: 99px;
+  border: none;
+  background: var(--track);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  flex: none;
+}
+.toggle--on {
+  background: var(--accent);
+}
+.toggle:disabled {
+  opacity: 0.5;
+}
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.toggle--on .toggle-knob {
+  transform: translateX(20px);
+}
+
+/* --- Empty states ------------------------------------------------------- */
+.empty {
+  text-align: center;
+  padding: 48px 24px;
+}
+.empty-icon {
+  font-size: 44px;
+}
+.empty h2 {
+  margin: 12px 0 6px;
+}
+.empty p {
+  margin: 0 auto 20px;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+/* --- Modal -------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 26, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+  animation: fade 0.15s ease;
+}
+.modal-sheet {
+  width: 100%;
+  max-width: var(--maxw);
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  /* dvh (not vh) so the sheet actually shrinks when the on-screen keyboard
+     opens — otherwise its height (and the scrollable body's clientHeight)
+     stays sized against the keyboard-inclusive viewport, and fields near
+     the bottom of the form end up trapped behind the keyboard with no way
+     to scroll to them. */
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  will-change: transform;
+}
+.modal-sheet--tall {
+  height: 78dvh;
+}
+.modal-sheet--full {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  padding-bottom: 0;
+}
+.modal-sheet--full .modal-grip {
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+}
+.modal-sheet--full .modal-body {
+  flex: 1;
+}
+.modal-sheet--full .modal-foot {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.modal-grip {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 2px;
+  cursor: grab;
+  touch-action: none;
+}
+.modal-grip:active {
+  cursor: grabbing;
+}
+.modal-handle {
+  width: 40px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--border);
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 8px;
+}
+.modal-head h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.modal-body {
+  /* Extra bottom headroom so a field near the end of the form can still be
+     scrolled clear of the on-screen keyboard instead of stopping right at
+     its edge. */
+  padding: 4px 16px calc(96px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+.modal-foot {
+  padding: 10px 16px 16px;
+  border-top: 1px solid var(--border);
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.modal-actions > .btn-danger-ghost {
+  margin-right: auto;
+}
+.modal-actions .del-group {
+  margin-right: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- Forms -------------------------------------------------------------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field > span {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+/* Advanced goal fields (repeat days, category, reminder) — collapsed by
+   default behind this so creating "Drink water" is name, target, done,
+   rather than a five-field form up front. `.form`'s own 14px gap already
+   spaces this from what's above and below it, so nothing extra is needed
+   here beyond the row itself. */
+.goal-advanced-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin: -4px 0 0;
+  padding: 4px 2px;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.goal-advanced-toggle svg {
+  transition: transform 0.18s ease;
+}
+.goal-advanced-toggle--open svg {
+  transform: rotate(180deg);
+}
+.goal-advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: settingsGroupIn 0.18s ease backwards;
+}
+.field-row .field {
+  flex: 1;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  font-size: 16px; /* keeps iOS from zooming on focus */
+  outline: none;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+textarea {
+  resize: vertical;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.check-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+.range-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 4px 0 10px;
+}
+.range-slider:disabled {
+  opacity: 0.4;
+}
+
+/* --- Full-page editor sheet ---------------------------------------------- */
+.editor-sheet {
+  position: fixed;
+  inset: 0;
+  /* dvh, not the implicit keyboard-inclusive height from inset:0 alone, so
+     the sheet shrinks with the on-screen keyboard — see .modal-sheet above
+     for why that matters for reaching fields near the bottom of the form. */
+  height: 100dvh;
+  z-index: 1000;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  animation: sheetUp 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.editor-sheet-drag {
+  flex: none;
+  touch-action: none;
+}
+.editor-sheet-grip {
+  display: flex;
+  justify-content: center;
+  padding: max(10px, env(safe-area-inset-top, 0px)) 0 2px;
+}
+.editor-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.editor-sheet-head h2 {
+  margin: 0;
+  font-size: 18px;
+  flex: 1;
+  text-align: center;
+}
+.editor-sheet-close {
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+}
+.editor-sheet-save {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.editor-sheet-save:active {
+  transform: scale(0.88);
+}
+.editor-sheet-save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.editor-sheet-save--pop {
+  animation: savePop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes savePop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+    background: var(--good);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.editor-sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  /* Extra bottom headroom (see .modal-body) so a field near the end of a
+     long form — event/task/goal editors all use this sheet — can still be
+     scrolled clear of the on-screen keyboard. */
+  padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px));
+}
+/* Content with its own sticky footer (the "Schedule from calendar" Done
+   button) doesn't need — and is actively hurt by — that keyboard-clearance
+   padding: a `position: sticky; bottom: 0` element sticks to this
+   container's padding edge, so the big padding above parks it well short of
+   the sheet's real bottom edge, "floating" with a dead gap beneath it. */
+.editor-sheet-body--flush {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.editor-sheet-foot {
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  flex: none;
+}
+.editor-sheet-foot .btn {
+  width: 100%;
+}
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 26, 0.5);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fade 0.15s ease;
+}
+.confirm-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: var(--shadow);
+  animation: rise 0.18s ease;
+}
+.confirm-card p {
+  margin: 0 0 16px;
+  font-weight: 650;
+  text-align: center;
+}
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.confirm-actions .btn {
+  width: 100%;
+}
+
+/* --- Custom select -------------------------------------------------------- */
+.select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  font-size: 16px;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.select-trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.select-trigger-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-chevron {
+  flex: none;
+  color: var(--muted);
+}
+.select-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+}
+.select-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 26, 0.45);
+  z-index: 1100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade 0.15s ease;
+}
+.select-sheet {
+  width: 100%;
+  max-width: var(--maxw);
+  max-height: 70vh;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: slideUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+.select-grip {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 4px;
+}
+.select-search {
+  flex: none;
+  padding: 2px 12px 10px;
+}
+.select-no-results {
+  text-align: center;
+  padding: 20px 12px;
+}
+.select-options {
+  overflow-y: auto;
+  padding: 4px 8px 12px;
+}
+.select-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 13px 12px;
+  border-radius: 11px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.select-option:active {
+  background: var(--surface-2);
+}
+.select-option--on {
+  color: var(--accent);
+}
+.select-option-label {
+  flex: 1;
+}
+.select-check {
+  color: var(--accent);
+  flex: none;
+}
+
+.location-row {
+  display: flex;
+  gap: 8px;
+}
+.location-row input {
+  flex: 1;
+}
+.location-pick-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.location-pick-coords {
+  margin-right: auto;
+}
+.mini-map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.del-group--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.del-group--stack .btn {
+  width: 100%;
+}
+
+/* Event detail (read-only) view */
+.detail-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 4px 0 8px;
+}
+.detail-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+}
+.detail-big-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 24px;
+  margin: 0;
+}
+.editor-sheet-body > .tag {
+  display: inline-block;
+  margin: 0 0 14px;
+}
+/* Pinned to the far right of the title row — directly beside a short title,
+   pushed onto its own line (still right-aligned) if the title wraps. */
+.detail-done-check {
+  margin-left: auto;
+  flex: none;
+}
+.share-event-btn {
+  margin-top: 14px;
+}
+
+.mini-map-picker {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-top: 6px;
+}
+
+/* Weekday picker (custom repeat) */
+.weekday-picker {
+  display: flex;
+  gap: 6px;
+}
+.weekday-btn {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  /* Same small lift as the goal stepper's buttons — a row of seven of these
+     side by side is the densest cluster of buttons in either editor, and
+     the flatness was more noticeable for it than anywhere a button appears
+     alone. */
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.weekday-btn:active {
+  transform: scale(0.93);
+  box-shadow: none;
+}
+.weekday-btn--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+/* --- Segmented control -------------------------------------------------- */
+.seg {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 3px;
+}
+.seg--full {
+  display: flex;
+  width: 100%;
+  margin-top: 8px;
+}
+.seg-btn {
+  border: none;
+  background: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  flex: 1;
+}
+.seg-btn--on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.smart-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 4px;
+}
+.smart-preview strong {
+  font-size: 15px;
+}
+
+/* --- Planner: select mode ------------------------------------------------ */
+.select-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.select-bar {
+  position: fixed;
+  left: max(12px, calc(50% - var(--maxw) / 2 + 12px));
+  right: max(12px, calc(50% - var(--maxw) / 2 + 12px));
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 60;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 650;
+  animation: rise 0.2s ease;
+}
+.select-bar-actions {
+  display: flex;
+  gap: 6px;
+}
+/* Five actions don't fit on one line at 360px. */
+.select-bar--wrap {
+  flex-wrap: wrap;
+}
+.select-bar--wrap .select-bar-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex: 1;
+}
+.danger-text {
+  color: var(--danger);
+}
+.select-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  flex: none;
+  margin-right: 2px;
+}
+.select-dot--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+.drag-grip {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  font-size: 10px;
+  letter-spacing: -2px;
+  color: var(--ev, var(--accent));
+  opacity: 0.8;
+}
+.event-block--armed {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev, var(--accent)) 35%, transparent), 0 8px 20px rgba(0, 0, 0, 0.25);
+  cursor: grabbing;
+  z-index: 20;
+}
+.event-block--leaving {
+  opacity: 0.45;
+}
+.group-drag-indicator {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+/* --- Planner: day timeline --------------------------------------------- */
+.timeline {
+  margin-top: 12px;
+}
+.timeline-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.timeline-task-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+.timeline-task-chip:active {
+  background: var(--accent-soft);
+  transform: scale(0.96);
+}
+.timeline-task-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  flex: none;
+}
+.timeline-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.timeline-date-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+.timeline-date-chip:active {
+  background: var(--accent-soft);
+  transform: scale(0.96);
+}
+/* The current-time line. Above the hour grid and the event blocks so it
+   reads as an overlay on the day rather than another thing scheduled in it,
+   but pointer-events off so it never intercepts a tap-to-create on the
+   empty space it happens to cross. */
+.now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px solid var(--danger, #d1495b);
+  /* No explicit z-index (was 4): that put it above every event block,
+     which have none of their own (auto), so the line drew straight over
+     an event's title whenever "now" happened to fall inside it. Auto
+     stacking falls back to DOM order instead — the line renders before
+     .event-layer in the markup, so it now paints behind every event (and
+     task) block the same way, no explicit number needed. A block's own
+     opacity setting (Settings > Calendar > event block opacity) still
+     shows the line bleeding through faintly if it's turned down from the
+     100% default, which is exactly the point: still there, just no
+     longer sitting on top of the text. */
+  pointer-events: none;
+  opacity: 0.85;
+}
+.now-line-dot {
+  position: absolute;
+  left: -1px;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--danger, #d1495b);
+}
+
+.timeline-body {
+  position: relative;
+  cursor: pointer;
+  /* Allow normal single-finger vertical scrolling but hand two-finger pinch
+     gestures to our own JS zoom instead of the browser's page-zoom. */
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hour-row {
+  position: relative;
+}
+.hour-label {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 46px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  padding-right: 6px;
+}
+.hour-line {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  right: 0;
+  border-top: 1px solid var(--border);
+}
+.event-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52px;
+  right: 4px;
+  /* This div spans nearly the whole timeline, mostly empty space between
+     blocks — without this, a tap on that empty space hits the layer div
+     itself as e.target (it's on top, even though invisible), which fails
+     the background-tap-to-add check in DayView (it wants the tap to land
+     directly on .timeline-body or an .hour-line). .event-block re-enables
+     pointer-events so the blocks themselves stay fully interactive. */
+  pointer-events: none;
+}
+.event-layer--ghost {
+  pointer-events: none;
+  z-index: 5;
+}
+.task-time-layer {
+  position: absolute;
+  top: 0;
+  left: 52px;
+  right: 4px;
+  pointer-events: none;
+}
+.task-time-block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--good);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 2;
+  transition: filter 0.1s ease, transform 0.1s ease;
+}
+.task-time-block:active {
+  filter: brightness(0.95);
+  transform: scale(0.97);
+}
+.task-time-check {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--good);
+  flex: none;
+}
+.day-content--in-right,
+.day-content--in-left {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+}
+.day-content--in-right {
+  animation-name: day-slide-in-right;
+}
+.day-content--in-left {
+  animation-name: day-slide-in-left;
+}
+@keyframes day-slide-in-right {
+  from {
+    transform: translateX(18px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes day-slide-in-left {
+  from {
+    transform: translateX(-18px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.event-block {
+  position: absolute;
+  pointer-events: auto;
+  --ev: var(--accent);
+  --ev-opacity: 1;
+  opacity: var(--ev-opacity);
+  background: color-mix(in srgb, var(--ev) 16%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ev) 40%, transparent);
+  border-left: 3px solid var(--ev);
+  border-radius: 9px;
+  padding: 4px 8px;
+  text-align: left;
+  overflow: hidden;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  /* Suppress the OS's own long-press callout (text select / copy menu) so
+     it doesn't fight with the long-press-to-drag gesture. */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  min-width: 0;
+  line-height: 1.2;
+  /* none, not pan-y: with pan-y, the browser can commit to native panning
+     partway through a real touch drag — even after the long-press has
+     already armed it — which cancels the gesture with no further pointer
+     events and silently drops the reschedule. JS owns the gesture instead,
+     and manually forwards vertical movement to the page scroll during the
+     pending phase (see onMoveP/onGroupMove) so starting a scroll on a
+     block still works without racing the browser for who owns the touch. */
+  touch-action: none;
+  transition: box-shadow 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+}
+.event-block--dragging {
+  z-index: 30;
+  cursor: grabbing;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  opacity: 0.96;
+}
+.event-block--short {
+  justify-content: center;
+  padding: 2px 8px;
+}
+.event-time-inline {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ev, var(--accent));
+}
+.event-block--short .event-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.event-block:active {
+  filter: brightness(0.97);
+  transform: scale(0.97);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ev, var(--accent)) 45%, transparent);
+}
+.event-time {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ev, var(--accent));
+}
+.event-title {
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.event-who {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.event-block--done {
+  opacity: 0.55;
+}
+.event-block--done .event-title {
+  text-decoration: line-through;
+}
+
+/* --- Event editor: "Schedule from calendar" ------------------------------- */
+.schedule-calendar {
+  padding-bottom: 8px;
+}
+.schedule-nav {
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+.schedule-ghost-block {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: default;
+}
+.schedule-draft-block {
+  background: color-mix(in srgb, var(--ev) 28%, var(--surface));
+  border-width: 2px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  z-index: 5;
+  /* .event-block clips to its own box, which would cut off (and eat touch
+     events on) the resize handles sitting half outside its top/bottom edge. */
+  overflow: visible;
+}
+.schedule-draft-block:active {
+  cursor: grabbing;
+}
+.schedule-handle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.schedule-handle--top {
+  top: -11px;
+}
+.schedule-handle--bottom {
+  bottom: -11px;
+}
+.schedule-handle::after {
+  content: '';
+  width: 34px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ev, var(--accent));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.schedule-done-bar {
+  /* The timeline grid above this can run 1000px+ tall (a full day at 64px/hr),
+     easily taller than the sheet's visible scroll area. A plain in-flow
+     button there sat below the fold after picking a time — nothing wrong
+     had happened, but there was no visible way back to the edit form
+     without first discovering you had to scroll past the whole day. Sticky
+     keeps it reachable the moment a time is set, matching the "Done" tap
+     immediately returning you, rather than requiring a scroll hunt first.
+     This is a wrapper around the actual button rather than styling the
+     button directly — its `background` here is an opaque scrim so the
+     timeline grid doesn't show through the gap around a sticky element,
+     which would otherwise also paint over (and hide) the button's own
+     `.btn-primary` accent-colored background. */
+  position: sticky;
+  bottom: 0;
+  margin-top: 14px;
+  background: var(--surface);
+  padding-top: 10px;
+  box-shadow: 0 -8px 16px -8px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Planner: month grid -------------------------------------------------- */
+.month-grid {
+  margin-top: 12px;
+}
+.month-dow-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+.month-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.month-cell {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px;
+  cursor: pointer;
+  gap: 3px;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+/* A birthday/anniversary this month, pinned to the corner rather than
+   joining .month-dots — those represent real events, and mixing a
+   synthetic marker into that count would misrepresent how many things are
+   actually scheduled that day. */
+.month-birthday {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 9px;
+  line-height: 1;
+}
+.month-cell:active {
+  background: var(--accent-soft);
+  transform: scale(0.94);
+}
+.month-cell--out {
+  opacity: 0.4;
+}
+.month-cell--today .month-daynum {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.month-cell--cursor {
+  border-color: var(--accent);
+}
+.month-daynum {
+  font-size: 12px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.month-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 8px;
+}
+.month-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.month-more {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* --- Planner: week agenda ---------------------------------------------- */
+.agenda {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.agenda-day {
+  display: flex;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+.agenda-day--today {
+  border-color: var(--accent);
+}
+.agenda-date-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+  color: var(--text);
+  border-radius: 10px;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+.agenda-date-btn:active {
+  background: var(--accent-soft);
+  transform: scale(0.95);
+}
+.agenda-dow {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.agenda-num {
+  font-size: 22px;
+  font-weight: 800;
+}
+.agenda-day--today .agenda-num {
+  color: var(--accent);
+}
+.agenda-events {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  min-width: 0;
+}
+.agenda-empty {
+  align-self: flex-start;
+  background: none;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+.agenda-empty:active {
+  background: var(--accent-soft);
+  transform: scale(0.96);
+}
+.agenda-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: none;
+  border-left: 3px solid var(--ev, var(--accent));
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  transition: filter 0.1s ease, transform 0.1s ease;
+}
+.agenda-chip:active {
+  filter: brightness(0.95);
+  transform: scale(0.97);
+}
+.chip-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ev, var(--accent));
+  flex: none;
+  width: 62px;
+}
+.chip-title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agenda-chip--done {
+  opacity: 0.55;
+}
+.agenda-chip--done .chip-title {
+  text-decoration: line-through;
+}
+.chip-time--wide {
+  width: auto;
+  white-space: nowrap;
+}
+.month-upcoming {
+  margin-top: 18px;
+}
+.month-upcoming .detail-label {
+  margin-bottom: 8px;
+}
+.month-upcoming .agenda-events {
+  gap: 8px;
+}
+
+/* --- FAB ---------------------------------------------------------------- */
+.fab {
+  position: fixed;
+  right: max(16px, calc(50% - var(--maxw) / 2 + 16px));
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(20, 30, 45, 0.28);
+  cursor: pointer;
+  z-index: 30;
+}
+.fab:active {
+  transform: scale(0.94);
+}
+
+.expandable-fab-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+}
+.expandable-fab {
+  position: fixed;
+  right: max(16px, calc(50% - var(--maxw) / 2 + 16px));
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 12px;
+}
+.expandable-fab .fab {
+  /* The flex wrapper above handles fixed-positioning now. */
+  position: static;
+}
+.expandable-fab-trigger--open {
+  transform: rotate(45deg);
+}
+.expandable-fab-trigger--open:active {
+  transform: rotate(45deg) scale(0.94);
+}
+.expandable-fab-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 18px 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(20, 30, 45, 0.18);
+  cursor: pointer;
+  animation: fab-pill-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.expandable-fab-pill-icon {
+  font-size: 17px;
+}
+/* Sits after the label, smaller and set back, so it reads as a note about
+   the action rather than part of its name. The gap is tightened because the
+   pill's own 8px gap is tuned for the leading icon. */
+.expandable-fab-pill-lock {
+  font-size: 11px;
+  margin-left: -3px;
+  opacity: 0.75;
+}
+@keyframes fab-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Contacts list ------------------------------------------------------ */
+.search {
+  margin-top: 10px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 0 4px;
+  scrollbar-width: none;
+}
+/* Fading the last ~24px on the edge (rather than a hard clip) is the visual
+   cue that there's more to scroll that way — but only when there actually
+   is; these classes are toggled by useEdgeFade based on real scroll
+   position, so a row that fits on screen (or a chip already scrolled flush
+   against one end) never looks faded for no reason. */
+.chips--fade-left {
+  mask-image: linear-gradient(to right, transparent, black 16px, black 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black 100%);
+}
+.chips--fade-right {
+  mask-image: linear-gradient(to right, black 0%, black calc(100% - 24px), transparent);
+  -webkit-mask-image: linear-gradient(to right, black 0%, black calc(100% - 24px), transparent);
+}
+.chips--fade-left.chips--fade-right {
+  mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 24px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 24px), transparent);
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chip {
+  flex: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.contact-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contact-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+/* --- Search results ------------------------------------------------------- */
+.search-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.search-result-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  transition: filter 0.1s ease, transform 0.1s ease;
+}
+.search-result-row:active {
+  filter: brightness(0.95);
+  transform: scale(0.98);
+}
+.search-result-icon {
+  font-size: 18px;
+  flex: none;
+  width: 24px;
+  text-align: center;
+}
+.search-result-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.search-result-title {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-result-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.search-result-row svg {
+  flex: none;
+  color: var(--muted);
+}
+.search-result-more {
+  margin: 6px 2px 0;
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  flex: none;
+  object-fit: cover;
+  background: var(--muted);
+}
+.avatar--lg {
+  width: 76px;
+  height: 76px;
+  font-size: 28px;
+}
+
+/* Avatar picker (add/edit person forms) */
+.avatar-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.avatar-picker-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.avatar-picker-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--surface);
+}
+.avatar-picker-remove {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.contact-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.contact-name {
+  font-weight: 650;
+  font-size: 16px;
+}
+.contact-sub {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dot-badge {
+  font-weight: 700;
+}
+.row-chevron {
+  color: var(--muted);
+  flex: none;
+}
+
+/* --- Contact detail ----------------------------------------------------- */
+.detail-hero {
+  text-align: center;
+  padding: 8px 0 16px;
+}
+.detail-hero .avatar {
+  margin: 0 auto 12px;
+}
+.detail-hero h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+.status-pill {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+.last-line {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.quick-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.qa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 4px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.qa:active {
+  background: var(--surface-2);
+}
+.detail-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+}
+
+/* --- Collapsible settings cards ------------------------------------------ */
+/* Padding moves off the card and onto the head/body, so a collapsed card is
+   exactly its heading with no leftover dead space underneath. */
+.settings-group {
+  padding: 0;
+}
+.settings-group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.settings-group-head:active {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+.settings-group-title {
+  flex: 1;
+  min-width: 0;
+}
+/* The heading's own .section-head already lays itself out as a row; it just
+   needs to fill the space left beside the chevron. */
+.settings-group-title > .section-head {
+  margin-top: 0;
+}
+.settings-group-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+.settings-group--open .settings-group-chevron {
+  transform: rotate(180deg);
+}
+.settings-group-body {
+  padding: 0 16px 14px;
+  animation: settingsGroupIn 0.18s ease backwards;
+}
+@keyframes settingsGroupIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+/* First child of an expanded body shouldn't inherit the extra top margin a
+   .section-head normally gets from a preceding sibling — the heading is in
+   its own row above now. */
+.settings-group-body > .section-head:first-child {
+  margin-top: 0;
+}
+/* Whatever precedes it — a label, a segmented control, another row — needs
+   the same breathing room a .section-head gets from a sibling .section-head.
+   :not(:first-child) so a .section-head that opens its own card (e.g.
+   "Notifications") doesn't get pushed down with unwanted extra padding. */
+.section-head:not(:first-child) {
+  margin-top: 10px;
+}
+.detail-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.detail-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.detail-field:last-child {
+  border-bottom: none;
+}
+.detail-field .detail-label {
+  flex: none;
+}
+.detail-value {
+  text-align: right;
+  font-weight: 600;
+}
+.detail-value--link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+.detail-value--link:active {
+  opacity: 0.6;
+}
+.link {
+  color: var(--accent);
+  text-decoration: none;
+}
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.tag {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.notes-text {
+  margin: 8px 0 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.mini-events {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mini-events li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.mini-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-weight: 700;
+  font-size: 14px;
+  width: 80px;
+  flex: none;
+}
+.mini-date small {
+  font-weight: 500;
+  color: var(--muted);
+}
+.mini-title {
+  font-weight: 600;
+}
+.mini-event-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* --- Map ---------------------------------------------------------------- */
+.map-page {
+  position: relative;
+  height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+}
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-2);
+  z-index: 0;
+  /* Suppress the OS's own long-press callout (image save / text select) so
+     it doesn't fight with our custom long-press-to-drop-a-pin gesture. */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Leaflet controls tuned to the app's look */
+.leaflet-control-zoom a {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.leaflet-bar {
+  box-shadow: var(--shadow) !important;
+  border: none !important;
+}
+
+.map-corner {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: 12px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.map-round {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.map-round:active {
+  transform: scale(0.94);
+}
+.map-round--on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+/* Marks the filter button when something is being hidden, so a filtered map
+   is never mistaken for an empty one. */
+.map-round-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+
+/* --- Map pin filters ------------------------------------------------------ */
+.map-filters {
+  position: absolute;
+  /* Below the corner stack's first two buttons (map style, then this one):
+     2 × (46px button + 10px gap). */
+  top: calc(env(safe-area-inset-top, 0px) + 12px + 46px + 10px + 46px + 10px);
+  right: 12px;
+  z-index: 500;
+  width: 218px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg, 0 10px 28px rgba(0, 0, 0, 0.24));
+  overflow: hidden;
+  animation: mapFiltersIn 0.16s ease backwards;
+}
+@keyframes mapFiltersIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+.map-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.map-filter-row:last-child {
+  border-bottom: none;
+}
+.map-filter-row:active {
+  background: var(--surface-2);
+}
+.map-filter-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+.map-filter-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+/* Off rows dim their label rather than vanishing — you still need to see
+   what you've hidden in order to bring it back. */
+.map-filter-row:not(.map-filter-row--on) .map-filter-label,
+.map-filter-row:not(.map-filter-row--on) .map-filter-icon {
+  opacity: 0.5;
+}
+.map-filter-count {
+  flex: none;
+}
+.map-filter-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  position: relative;
+}
+.map-filter-check--on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.map-filter-check--on::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--accent-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Today's calendar drawn on the map — dashed, to read as "here for today"
+   rather than a place you saved. */
+.pin-bubble--event {
+  border-style: dashed;
+}
+
+.map-round--go {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.map-round-lock {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.map-banner {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 12px;
+  right: 70px;
+  z-index: 500;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 650;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.banner-x {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: inherit;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  flex: none;
+}
+.map-fab {
+  z-index: 500;
+}
+
+.map-pick-banner {
+  right: 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 8px 8px 14px;
+}
+/* Now a wrapper around AddressField rather than the input itself, so the
+   suggestion list has something to anchor to. The input inside keeps the
+   borderless look it had when it was the input. */
+.map-pick-search {
+  flex: 1;
+  min-width: 0;
+}
+.map-pick-search .address-field {
+  width: 100%;
+}
+.map-pick-search input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 0;
+}
+.map-pick-search input:focus {
+  outline: none;
+}
+.map-pick-search-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+}
+.map-pick-banner .banner-x {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.map-pick-footer {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  z-index: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px 14px;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.map-pick-footer p {
+  margin: 0 0 10px;
+}
+/* .center-pad's 32px padding is meant for full-page empty states — reusing
+   it here (a small footer card, not a page) is what made this box look
+   oversized despite the footer's own padding being modest. */
+.map-pick-hint {
+  text-align: center;
+  padding: 0;
+}
+
+.pin-card {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  z-index: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pin-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pin-card-emoji {
+  font-size: 26px;
+  flex: none;
+}
+.pin-card-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.pin-card-title strong {
+  font-size: 17px;
+}
+.pin-card-contact {
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.pin-card-notes {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.pin-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Pin markers (Leaflet divIcon) */
+.pin-icon {
+  background: transparent;
+  border: none;
+}
+.pin-bubble {
+  position: relative;
+  width: calc(36px * var(--emoji-size, 100) / 100);
+  height: calc(36px * var(--emoji-size, 100) / 100);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: calc(19px * var(--emoji-size, 100) / 100);
+  line-height: 1;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.pin-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--accent);
+}
+.pin-icon--sel .pin-bubble {
+  transform: scale(1.15);
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 30%, transparent), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.pin-icon--sel .pin-bubble::after {
+  border-top-color: var(--danger);
+}
+.pin-bubble--temp {
+  border: 2px dashed var(--warn);
+  animation: temp-pulse 1.1s ease-in-out infinite;
+}
+.pin-bubble--temp::after {
+  border-top-color: var(--warn);
+}
+.pin-bubble--pick {
+  border-color: var(--accent);
+  cursor: grab;
+}
+.pin-bubble--pick::after {
+  border-top-color: var(--accent);
+}
+@keyframes temp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--warn) 45%, transparent), 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--warn) 0%, transparent), 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
+}
+.temp-pin-bubble {
+  position: fixed;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+  animation: temp-pin-pop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes temp-pin-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+.temp-pin-action {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  cursor: pointer;
+  flex: none;
+}
+.temp-pin-action:active {
+  transform: scale(0.92);
+}
+.temp-pin-action--x {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 15px;
+}
+.pin-caption {
+  position: absolute;
+  top: calc(44px * var(--emoji-size, 100) / 100);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  padding: 1px 6px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* Emoji picker in the pin editor */
+.emoji-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.emoji-pick {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 20px;
+  cursor: pointer;
+}
+.emoji-pick--on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.emoji-input {
+  max-width: 180px;
+}
+
+/* --- Home page ------------------------------------------------------------ */
+.pro-bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #f4c95d, #e0a020);
+  color: #4a3300;
+  border: none;
+  border-radius: 99px;
+  padding: 7px 13px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(180, 130, 0, 0.35);
+}
+.home-bubble-rings {
+  display: flex;
+  gap: 14px;
+}
+.home-block-goals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.home-block-goals .detail-label {
+  margin: 0;
+}
+.goals-block-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.recap-stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin-top: 6px;
+}
+.recap-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.recap-stat strong {
+  font-size: 22px;
+}
+.recap-of {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.mini-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mini-ring {
+  /* Same variable, same reasoning as .summary-ring on the Goals page — this
+     is the smaller version of that exact widget. */
+  --ring-hi: color-mix(in srgb, var(--accent) 55%, var(--accent-soft));
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  filter: drop-shadow(0 2px 5px color-mix(in srgb, var(--accent) 25%, transparent));
+}
+.mini-ring::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.mini-ring span {
+  position: relative;
+  z-index: 1;
+}
+.mini-ring-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.reminder-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.reminder-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  text-align: left;
+}
+.reminder-kind {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex: none;
+}
+.reminder-kind--goal {
+  background: var(--accent);
+  /* --accent flips light/dark per theme (e.g. pale gold in dark mode), so
+     white text on it can lose almost all contrast — --accent-ink is defined
+     specifically as the readable text color for a solid --accent chip. */
+  color: var(--accent-ink);
+}
+.reminder-kind--task {
+  /* GOAL already uses --accent (gold); --warn is close enough in hue that
+     the two badges read as nearly identical at a glance. A distinct blue
+     keeps all three kinds (goal/task/event) instantly tell-apart-able. */
+  background: #3f7fbf;
+  color: #fff;
+}
+.reminder-kind--event {
+  background: #8a5cd1;
+  color: #fff;
+}
+.nudge-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nudge-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  text-align: left;
+}
+.nudge-icon {
+  flex: none;
+  font-size: 18px;
+}
+.nudge-text {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+}
+.reminder-label {
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reminder-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  flex: none;
+}
+
+/* Tasks */
+.task-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* The second beat of checking a task off: it has been held in place long
+   enough for the tick to land, and now it leaves for the Done group. */
+.task-filing {
+  animation: task-file 0.26s cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+@keyframes task-file {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .task-filing {
+    animation-duration: 0.01s;
+  }
+}
+
+/* Everything finished, folded behind a count. */
+.task-done-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  /* Never animate in with the list cascade — it isn't a row of content. */
+  animation: none;
+}
+.task-done-toggle,
+.task-done-clear {
+  border: none;
+  background: none;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.task-done-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.task-done-toggle .icon {
+  transition: transform 0.18s ease;
+}
+.task-done-toggle--open .icon {
+  transform: rotate(180deg);
+}
+.task-done-clear {
+  color: var(--danger);
+}
+.task-check {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+.task-check--on {
+  background: var(--good);
+  border-color: var(--good);
+}
+.task-check--pop {
+  animation: task-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes task-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* A few green sparks that burst outward the moment a checkbox is checked —
+   shared by every checkbox in the app (.task-check buttons and the themed
+   <Checkbox> component both use these classes). Gated behind .task-check--pop
+   (a short-lived "just checked" class, not the persistent --on/:checked
+   state) so already-done items don't replay the celebration on mount. */
+.task-check-sparkles {
+  position: absolute;
+  inset: -11px;
+  pointer-events: none;
+}
+.task-check-sparkles i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #3ddc71;
+  opacity: 0;
+}
+.task-check--pop .task-check-sparkles i {
+  animation: task-spark 0.55s ease-out forwards;
+}
+.task-check-sparkles i:nth-child(1) {
+  --sx: -13px;
+  --sy: -13px;
+  animation-delay: 0s;
+}
+.task-check-sparkles i:nth-child(2) {
+  --sx: 13px;
+  --sy: -13px;
+  animation-delay: 0.03s;
+}
+.task-check-sparkles i:nth-child(3) {
+  --sx: -16px;
+  --sy: 3px;
+  animation-delay: 0.06s;
+}
+.task-check-sparkles i:nth-child(4) {
+  --sx: 16px;
+  --sy: 3px;
+  animation-delay: 0.02s;
+}
+.task-check-sparkles i:nth-child(5) {
+  --sx: -5px;
+  --sy: 15px;
+  animation-delay: 0.08s;
+}
+.task-check-sparkles i:nth-child(6) {
+  --sx: 5px;
+  --sy: 15px;
+  animation-delay: 0.045s;
+}
+@keyframes task-spark {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1);
+  }
+}
+.theme-checkbox-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+.task-title-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.task-title {
+  font-weight: 600;
+}
+.task-meta {
+  margin-top: 1px;
+}
+.task-title--done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.task-del {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+.task-add-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.task-add-row input {
+  flex: 1;
+}
+
+/* Subtask progress pill on a task row — tap expands the checklist below it
+   in place, so ticking off "pack passport" doesn't require opening the
+   full task editor first. */
+.subtask-badge {
+  flex: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.subtask-badge--open {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.subtask-list {
+  list-style: none;
+  margin: 2px 0 0 34px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: rise 0.16s ease backwards;
+}
+.subtask-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.task-check--sm {
+  width: 18px;
+  height: 18px;
+  border-width: 1.5px;
+}
+.task-check--sm svg {
+  width: 12px;
+  height: 12px;
+}
+.subtask-text {
+  font-size: 13px;
+}
+.subtask-text--done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Notes (Keep-style grid) */
+.notes-grid {
+  margin-top: 10px;
+  columns: 2;
+  column-gap: 10px;
+}
+.note-card {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+.note-card--tinted {
+  /* The pastel swatches are fixed light colors regardless of app theme, so
+     force dark, readable text on them — otherwise dark-mode's light
+     --text/--muted make a colored note's contents nearly invisible. */
+  color: #1a2430;
+}
+.note-card--tinted .note-body {
+  color: #4a5560;
+}
+.note-card--tinted .note-check-box {
+  border-color: #8a95a0;
+}
+.note-card--tinted .note-check--done {
+  color: #4a5560;
+}
+.note-pin {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 12px;
+}
+.note-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.note-body {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow: hidden;
+  max-height: 120px;
+}
+.note-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.note-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.note-check-box {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1.5px solid var(--muted);
+  display: inline-grid;
+  place-items: center;
+  font-size: 10px;
+  line-height: 1;
+  color: #fff;
+  flex: none;
+}
+.note-check-box--on {
+  background: var(--good);
+  border-color: var(--good);
+}
+.note-check--done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.checklist-row input {
+  flex: 1;
+}
+
+/* --- Pricing page --------------------------------------------------------- */
+.pricing-hero {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+/* The same gold this app already uses to mean "Pro" everywhere else — the
+   Settings upsell bubble (.pro-bubble-lg) has worn this exact gradient for
+   a while. The one page whose entire job is selling the purchase was
+   instead a plain icon in the page's ordinary ink color, which undersold
+   it relative to its own teaser. */
+.pricing-crown {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f7d98a, #e0a020);
+  color: #4a3300;
+  box-shadow: 0 8px 22px rgba(200, 150, 20, 0.35);
+}
+.pricing-hero h1 {
+  margin: 6px 0 2px;
+}
+.pricing-save {
+  text-align: center;
+  margin: 6px 0 0;
+}
+/* The one-time price. Replaces the old monthly/annual toggle — with a single
+   price there is nothing to choose, so the page states it plainly and gives
+   the number the weight the decision deserves. */
+.pricing-onetime {
+  text-align: center;
+  padding: 14px 16px 16px;
+  margin: 10px 0 4px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  /* A warm cast rather than the app's generic neutral card shadow — this
+     is the one number on the page a purchase decision hangs on, so it gets
+     to look like it's meant to stand out, not like an ordinary settings
+     row. Text itself stays plain high-contrast ink; only the frame is
+     gold-tinted, so the price stays perfectly legible. */
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 18%, transparent), var(--shadow);
+}
+.pricing-amount {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text);
+}
+.pricing-once {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.pricing-onetime p {
+  margin: 10px 0 0;
+}
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.pricing-table th,
+.pricing-table td {
+  padding: 8px 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.pricing-table th:first-child,
+.pricing-table td:first-child {
+  text-align: left;
+}
+.pricing-pro-col {
+  color: var(--accent);
+  font-weight: 800;
+}
+.pricing-active {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--good);
+}
+.pricing-cta {
+  margin-top: 14px;
+}
+.pricing-disclaimer {
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+/* --- Pro bubbles (Settings) ------------------------------------------------ */
+.pro-bubble-lg {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #f7d98a, #e0a020);
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  text-align: left;
+  color: #4a3300;
+  box-shadow: 0 4px 14px rgba(180, 130, 0, 0.3);
+}
+.pro-bubble-lg strong {
+  display: block;
+  font-size: 16px;
+}
+.pro-bubble-lg p {
+  margin: 2px 0 0;
+  color: #6b4f00;
+}
+.pro-bubble-lg-crown {
+  font-size: 30px;
+  flex: none;
+}
+.pro-bubble-lg-arrow {
+  margin-left: auto;
+  font-size: 22px;
+  flex: none;
+}
+.pro-bubble-lg--active {
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #2b2210, #171208);
+  border: 1px solid rgba(224, 193, 90, 0.4);
+  color: #f0d488;
+}
+.pro-bubble-lg--active p {
+  color: #c9a962;
+}
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.profile-row strong {
+  display: block;
+}
+.color-scheme-label {
+  margin: 14px 0 8px;
+}
+.scheme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.scheme-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.scheme-dot--on {
+  border-color: var(--text);
+}
+.scheme-dot--locked {
+  opacity: 0.55;
+}
+.upgrade-empty {
+  padding-top: 64px;
+}
+
+/* --- More / settings ---------------------------------------------------- */
+.status-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.status-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: left;
+}
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  flex: none;
+}
+.bubble-reorder-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bubble-reorder-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 8px 12px;
+  position: relative;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  /* Settling back after a drop. Declared here, before the --dragging and
+     --shifting rules below, so those can override it — all three are
+     single-class selectors, so source order is what decides. */
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.bubble-reorder-row--dragging {
+  z-index: 5;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.26);
+  background: var(--surface);
+  /* Deliberately no transition: the row under your finger must track it
+     exactly, and easing it would feel like drag through treacle. */
+  transition: none;
+}
+/* The rows being displaced are the ones that need easing — they glide a slot
+   out of the way and leave a visible gap to drop into. */
+.bubble-reorder-row--shifting {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bubble-drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  margin: -6px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.1s ease, background 0.1s ease;
+}
+.bubble-drag-handle:active {
+  cursor: grabbing;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.bubble-reorder-icon {
+  font-size: 18px;
+}
+.bubble-reorder-label {
+  font-weight: 600;
+  margin-right: auto;
+}
+.bubble-reorder-locked {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 0;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.bubble-reorder-list--preview {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.bubble-reorder-lock-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.count-tag {
+  margin-left: auto;
+  font-size: 13px;
+}
+.stack-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.color-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+.color-dot--on {
+  border-color: var(--text);
+}
+/* Note colors are fixed light pastels regardless of theme, so the usual
+   var(--text) ring (near-white in dark mode) all but disappears against
+   them — a dark ring reads clearly against every pastel in the set, in
+   either theme. */
+.note-color-grid .color-dot--on {
+  border-color: rgba(0, 0, 0, 0.55);
+}
+.color-dot--clear {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+
+/* --- Motion & transitions ---------------------------------------------- */
+/* `.contact-list li` and `.goal-card` used to be animated here too, but they
+   now come in via the staggered rowIn rule further up — running both meant
+   two competing entrance animations on the same elements, with this one
+   (being later in the file) silently winning and cancelling the stagger.
+   `backwards` rather than `both` for the same reason as rowIn: a forwards
+   fill keeps asserting `transform: none` forever afterwards, which outranks
+   the :active press transforms — .home-block-goals is a .detail-section and
+   would otherwise never visibly respond to a tap. */
+.agenda-day,
+.detail-section {
+  animation: rise 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tab svg {
+  transition: transform 0.15s ease;
+}
+.tab--active svg {
+  transform: translateY(-2px) scale(1.06);
+}
+.chip,
+.seg-btn,
+.qa,
+.contact-row,
+.status-item {
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+/* --- Press feedback ------------------------------------------------------
+   Every tappable surface acknowledges the touch the instant it happens,
+   before any navigation or state change lands. Rows and cards had none of
+   this — the app looked frozen for the moment between tap and result,
+   which is the single most recognisable "cheap" tell on touch.
+   Kept small (a ~2% squeeze) and fast: felt, not watched. */
+.contact-row,
+.note-card,
+.reminder-row,
+.nudge-row,
+.place-row,
+.mini-event-row,
+.home-block-goals,
+.freeze-row,
+.goal-info,
+.task-title-btn,
+.reconnect-open {
+  transition: transform 0.13s cubic-bezier(0.2, 0, 0.2, 1), filter 0.13s ease;
+}
+.contact-row:active,
+.note-card:active,
+.reminder-row:active,
+.nudge-row:active,
+.place-row:active,
+.mini-event-row:active:not(:disabled),
+.home-block-goals:active,
+.freeze-row:active,
+.reconnect-open:active {
+  transform: scale(0.978);
+  filter: brightness(0.94);
+}
+/* The goal card and task row are containers whose children take the tap, so
+   the squeeze has to be driven from the pressed descendant to keep the whole
+   card moving as one object rather than just its text block. */
+.goal-card,
+.task-row {
+  transition: transform 0.13s cubic-bezier(0.2, 0, 0.2, 1), filter 0.13s ease;
+}
+.goal-card:has(.goal-info:active),
+.task-row:has(.task-title-btn:active) {
+  transform: scale(0.985);
+  filter: brightness(0.95);
+}
+
+/* --- Tab bar: active indicator ------------------------------------------
+   A soft accent pill blooms behind whichever tab is current, so switching
+   tabs has a moving part instead of only a colour swap. */
+.tab {
+  position: relative;
+}
+.tab::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 50%;
+  width: 44px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tab--active::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.tab svg {
+  position: relative;
+  z-index: 1;
+}
+/* The icon nudges up and settles as the pill arrives behind it. `backwards`
+   so the resting `.tab--active svg` transform above still owns the element
+   once the animation is over. */
+@keyframes tabIconPop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  55% {
+    transform: translateY(-4px) scale(1.12);
+  }
+  100% {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+.tab--active svg {
+  animation: tabIconPop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* --- Page header: backdrop on scroll -------------------------------------
+   At rest the header is a gradient that fades out, so rows scrolling beneath
+   it are half-visible through its lower half — readable as a design choice
+   when the page is at the top, but muddy once a list is actually moving
+   under it. So a solid backdrop fades in whenever there is something
+   scrolled underneath, ending in a short soft tail so content dissolves out
+   rather than meeting a hard edge.
+
+   Deliberately *not* a hairline: the header's own background is transparent
+   at its bottom edge, so a line there gets drawn straight across whatever
+   row happens to be passing under it.
+
+   `z-index: -1` keeps it above the header's own background but behind the
+   title and controls — `.page-head` is a positioned, z-indexed stacking
+   context, so the negative index can't escape it.
+
+   `body.is-scrolled` is toggled by a single passive scroll listener in
+   App.jsx rather than per-page, since all 14 pages share this header. */
+.page-head::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: 0;
+  bottom: -20px;
+  background: linear-gradient(var(--bg) calc(100% - 20px), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+body.is-scrolled .page-head::before {
+  opacity: 1;
+}
+
+/* --- Progress bars -------------------------------------------------------
+   A goal's bar is the one element people watch change, so it gets a longer,
+   decelerating travel instead of a flat 0.3s — the fill reads as moving to
+   its new value rather than snapping there. */
+.progress-fill {
+  transition: width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease;
+}
+/* One-shot sheen the moment a goal completes: the rule only starts applying
+   when `--done` lands on the card, so it fires exactly once per completion. */
+@keyframes progressSheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+.goal-card--done .progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+.goal-card--done .progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: progressSheen 0.85s cubic-bezier(0.3, 0, 0.3, 1) 0.15s backwards;
+}
+
+/* --- Detail hero ---------------------------------------------------------
+   Opening a contact should feel like arriving somewhere, so the avatar and
+   name lead the page in slightly ahead of the rest of the content. */
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.detail-hero .avatar {
+  animation: heroIn 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.detail-hero h1 {
+  animation: rowIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 70ms backwards;
+}
+
+/* --- Chips: press + selection -------------------------------------------
+   No overshoot, to stay consistent with the restrained motion signature the
+   rest of the app already uses. */
+.chip {
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+.chip:active {
+  transform: scale(0.93);
+}
+@keyframes chipSelect {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.chip--on {
+  animation: chipSelect 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* --- Week view: drag between days ---------------------------------------- */
+.agenda-chip--dragging {
+  z-index: 6;
+  position: relative;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+  opacity: 0.95;
+  transition: none; /* must track the finger exactly */
+}
+/* The day the event would land on. Deliberately the accent rather than a
+   neutral highlight — it's answering "where will this go", so it should read
+   as an affirmative target. */
+.agenda-day--drop {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  outline: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -3px;
+}
+.agenda-drag-hint {
+  position: sticky;
+  bottom: 0;
+  text-align: center;
+  padding: 6px 0 2px;
+}
+
+/* Refusing a cross-day pick. A shake plus a red wash says "not that one"
+   without a dialog for something the user will understand instantly and
+   won't want explained twice. */
+@keyframes chipRefuse {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-5px);
+  }
+  30% {
+    transform: translateX(5px);
+  }
+  45% {
+    transform: translateX(-4px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+.agenda-chip--refused {
+  animation: chipRefuse 0.42s ease;
+  background: color-mix(in srgb, var(--danger) 22%, var(--surface));
+  border-color: var(--danger);
+}
+
+/* --- Address autocomplete ------------------------------------------------ */
+.address-field {
+  position: relative;
+}
+.address-field input {
+  width: 100%;
+}
+.address-field-hint {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+/* Floated above whatever follows in the form rather than pushing it down —
+   the sheet is short and a list that shoves the next field around while you
+   type is worse than one that covers it. */
+.address-suggestions {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 232px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.address-suggestion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.address-suggestion:active {
+  background: var(--surface-2);
+}
+
+/* --- Schedule conflicts --------------------------------------------------
+   Advice, not errors: warn-coloured rather than danger-coloured, and always
+   dismissible, because a straight-line travel estimate can be wrong and the
+   user may simply know better. */
+/* Warnings float over the timeline instead of scrolling away with it.
+   Inline, they sat above the day and were gone the moment you scrolled to
+   the events they were about — exactly when you'd want to still see them.
+   Pinned to the bottom (above the tab bar) rather than the top, since the
+   top is already occupied by the sticky page header. */
+.conflict-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: fixed;
+  left: 12px;
+  /* Clear of the FAB, which sits bottom-right at the same height. */
+  right: 78px;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  /* z-index 560 puts these above the assistant bubble rather than behind
+     it, so the gutter below is what actually keeps them from overlapping. */
+  /* Above the FAB (500) so a warning is never half-hidden behind it, below
+     the toast (700) so an Undo is always reachable. */
+  z-index: 560;
+  max-height: 46vh;
+  overflow-y: auto;
+  animation: conflictIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes conflictIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.conflict-list .conflict {
+  box-shadow: var(--shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.22));
+  /* Opaque: it's floating over live content now, so the translucent
+     colour-mix background it uses inline would let the timeline show
+     through and make the text hard to read. */
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  backdrop-filter: blur(6px);
+}
+.conflict {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn) 34%, transparent);
+}
+.conflict-icon {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.conflict-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.conflict-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.conflict-detail {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+/* Only on the travel-time warning — turns "you're short on time" into an
+   actual reserved block instead of just a sentence to dismiss. */
+.conflict-action {
+  align-self: flex-start;
+  margin-top: 2px;
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.conflict-action:active {
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+}
+.conflict-dismiss {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.conflict-dismiss:active {
+  background: var(--surface-2);
+}
+
+/* --- Day / week templates ------------------------------------------------ */
+.template-save-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.template-save-row input {
+  flex: 1;
+  min-width: 0;
+}
+.template-save-row .btn {
+  flex: none;
+}
+.template-hint {
+  margin: -4px 0 4px;
+}
+.template-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.template-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.template-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.template-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Follow-up commitments ----------------------------------------------- */
+.followup-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  /* The card sits under a .section-head, which has no bottom margin of its
+     own — without this it butts straight against the "Follow-up / Change"
+     row with no gap at all, and the two read as one squashed block. */
+  margin-top: 10px;
+}
+/* Never let the label wrap to two lines or get squeezed to nothing by a
+   long note sitting next to it. */
+.followup-done {
+  flex: none;
+}
+/* Due or overdue earns the accent — it's a promise with a clock on it now. */
+.followup-card--due {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.followup-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.followup-when {
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.followup-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- Contact timeline ---------------------------------------------------- */
+.detail-hero--compact {
+  padding: 4px 0 12px;
+}
+.detail-hero--compact .avatar {
+  margin: 0 auto 8px;
+}
+.detail-hero--compact h1 {
+  font-size: 19px;
+  margin: 0;
+}
+.contact-notes {
+  /* Sticky (not static) so notes stay reachable at any scroll position —
+     landing on "today" scrolls past several future events on open, which
+     would otherwise bury them off-screen every time the page opens. */
+  position: sticky;
+  z-index: 9;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  max-height: 32vh;
+  overflow-y: auto;
+  padding-bottom: 2px;
+}
+.contact-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.contact-note--pinned {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.pinned-note-pin {
+  flex: none;
+  font-size: 15px;
+}
+.pinned-note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pinned-note-body strong {
+  font-size: 14px;
+}
+.pinned-note-text {
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timeline-scroll {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+/* Hints that there are more future events above than currently visible —
+   docked just below the sticky header (see the ref-measured `top` inline
+   style) since the whole page scrolls as one unit rather than the timeline
+   having its own scroll container. */
+.timeline-fade-top {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(var(--bg), transparent);
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.1s linear;
+}
+.timeline-today-marker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.timeline-today-marker::before,
+.timeline-today-marker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.4;
+}
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--muted);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: default;
+  animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+button.timeline-item {
+  cursor: pointer;
+}
+.timeline-item--event {
+  border-left-color: #5b7fb0;
+}
+.timeline-item--interaction {
+  border-left-color: var(--good);
+}
+.timeline-item--note {
+  border-left-color: var(--accent);
+}
+.timeline-item-date {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 52px;
+}
+.timeline-item-date small {
+  font-size: 11px;
+}
+.timeline-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+/* A quiet pencil rather than a button — the whole row is the target. */
+.timeline-item-edit {
+  flex: none;
+  align-self: center;
+  color: var(--muted);
+  opacity: 0.55;
+}
+/* Already happened. Same information, visibly settled, so which side of the
+   Today line you're on is legible without reading a date. */
+.timeline-item--past {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  border-left-color: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.timeline-item--past .timeline-item-body strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+.timeline-item--past .timeline-item-edit {
+  opacity: 0.35;
+}
+.timeline-item--selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.timeline-item--selected .timeline-item-body strong {
+  color: var(--text);
+}
+.timeline-item .select-dot {
+  align-self: center;
+}
+/* Names the block above the Today line, so the divider reads as a boundary
+   between two labelled stretches rather than a stray rule. */
+.timeline-band {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 2px 0 8px;
+}
+.timeline-band-empty {
+  margin: 0 0 4px;
+  padding-left: 2px;
+}
+
+.timeline-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.timeline-select-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.timeline-select-btn:active {
+  transform: scale(0.96);
+}
+.timeline-item-text {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+/* --- First-time tutorial -------------------------------------------------- */
+.tutorial-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 20, 26, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fade 0.2s ease;
+}
+.tutorial-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 28px 22px 20px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  animation: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tutorial-skip {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.tutorial-icon {
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+.tutorial-card h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+.tutorial-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tutorial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.tutorial-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.tutorial-dot--on {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+.tutorial-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* --- Icons ---------------------------------------------------------------
+   Inline SVG replacing the emoji the app used to render. They inherit the
+   colour of whatever text they sit beside, which is the whole point: an
+   emoji bell is always the same yellow, this one is gold on the dark theme
+   and ink on the light one without anybody having to ask. */
+.icon {
+  display: inline-block;
+  vertical-align: -0.16em;
+  flex: none;
+}
+/* Icons that sit inline with a run of text need a little air after them;
+   an emoji carried its own. */
+.icon + * {
+  margin-left: 0;
+}
+.detail-label .icon,
+.section-head .icon {
+  margin-right: 6px;
+}
+.empty-icon .icon {
+  opacity: 0.55;
+}
+.smart-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.smart-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* --- Settings: sections and search --------------------------------------
+   The page was nineteen equal-weight cards in one flat scroll. These give
+   it an outline — seven named runs of cards — plus a search box, which is
+   the difference between remembering where a setting lives and just typing
+   what it does. */
+/* Deliberately NOT small-caps. The cards' own titles are uppercase, muted
+   and letterspaced, so a section heading in that same treatment read as
+   just another card — two levels of hierarchy rendered identically is no
+   hierarchy at all. Full text colour, larger, sentence case, with a rule
+   running out to the right: unmistakably the level above. */
+.settings-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 4px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.settings-section::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+/* The first heading follows the Pro card, which already carries its own
+   bottom margin — a full gap on top of that reads as a break in the page. */
+.settings-section:first-of-type {
+  margin-top: 10px;
+}
+.settings-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 2px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+}
+.settings-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text);
+  padding: 11px 0;
+  font-size: 15px;
+}
+/* Safari renders a second clear affordance of its own inside type=search,
+   which would sit next to ours. */
+.settings-search input::-webkit-search-decoration,
+.settings-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.settings-search .icon-btn {
+  flex: none;
+  padding: 4px;
+}
+
+/* --- Map: basemap switcher -------------------------------------------------
+   Now the first button in the right-hand corner stack (see .map-corner in
+   MapPage.jsx) rather than its own cluster on the left. */
+/* Leaflet puts its own zoom control top-left and doesn't know about the
+   notch, so give it the inset before anything is stacked under it. */
+.leaflet-top.leaflet-left {
+  margin-top: env(safe-area-inset-top, 0px);
+}
+.map-layers {
+  position: absolute;
+  /* Below the corner stack's first button (map style itself): one 46px
+     button + a 10px gap. */
+  top: calc(env(safe-area-inset-top, 0px) + 12px + 46px + 10px);
+  right: 12px;
+  z-index: 500;
+  width: 178px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg, 0 10px 28px rgba(0, 0, 0, 0.24));
+  overflow: hidden;
+  animation: mapFiltersIn 0.16s ease backwards;
+}
+.map-layers .map-filter-row {
+  justify-content: space-between;
+  color: var(--text);
+}
+.map-filter-row--on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* --- Contact timeline: collapsed view, insights, note reader -------------- */
+/* Notes are in normal flow now (they used to be sticky with their own
+   overflow, which clipped the first one under the header). */
+.contact-notes {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  margin-bottom: 14px;
+}
+/* Two lines rather than one ellipsised line: enough to tell two notes apart
+   without turning the list into the notes themselves. The full text is a tap
+   away in the reader. */
+.pinned-note-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+.timeline-hero {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  text-align: center;
+}
+.timeline-hero-edit {
+  /* Beside the name, not in the corner: up there it sat directly beneath
+     the header's own icon button and the two read as one control cluster. */
+  display: inline-flex;
+  vertical-align: baseline;
+  margin-left: 7px;
+  color: var(--muted);
+}
+.timeline-insights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+  margin-bottom: 14px;
+}
+.timeline-insight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.timeline-insight .icon {
+  color: var(--accent);
+}
+.timeline-more {
+  align-self: center;
+  margin-top: 12px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.timeline-more:active {
+  transform: scale(0.97);
+}
+.note-reader p {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* --- Assistant ---------------------------------------------------------- */
+/* Only while the bubble is actually mounted — it isn't, for most people —
+   do the bottom-left warnings need to make room for it. */
+body[data-assistant='on'] .conflict-list {
+  left: 76px;
+}
+
+/* The shared sheet sizes its body to its content, which is right for a form
+   and wrong for a conversation — with only a message or two the compose bar
+   floated halfway up and left dead space beneath it. Scoped by :has() so
+   every other sheet in the app keeps the form behaviour. */
+.modal-sheet:has(.assistant-log) .modal-body {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 12px;
+}
+
+/* Bottom-left, opposite the FAB. The two are the only fixed controls above
+   the tab bar and they must never fight for the same thumb. */
+.assistant-fab {
+  position: fixed;
+  left: max(16px, calc(50% - var(--maxw) / 2 + 16px));
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  z-index: 30;
+}
+.assistant-fab:active {
+  transform: scale(0.94);
+}
+
+.assistant-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assistant-msg {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  /* Replies contain lists and times the model laid out with newlines. */
+  white-space: pre-wrap;
+}
+.assistant-msg--me {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-bottom-right-radius: 5px;
+}
+.assistant-msg--them {
+  align-self: flex-start;
+  background: var(--surface-2);
+  color: var(--text);
+  border-bottom-left-radius: 5px;
+}
+
+/* What it actually changed, as a receipt with a way out. */
+.assistant-change {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 10px 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 13px;
+}
+.assistant-change .icon {
+  color: var(--accent);
+  flex: none;
+}
+.assistant-change-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assistant-change--undone {
+  border-color: var(--border);
+  background: var(--surface-2);
+  opacity: 0.7;
+}
+.assistant-change--undone .assistant-change-label {
+  text-decoration: line-through;
+}
+.assistant-undo {
+  flex: none;
+  border: none;
+  background: none;
+  padding: 2px 4px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.assistant-status {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.assistant-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.assistant-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: assistant-dot 1.1s ease-in-out infinite;
+}
+.assistant-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.assistant-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes assistant-dot {
+  0%, 60%, 100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-dots i {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.assistant-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--danger);
+  font-size: 13px;
+}
+.assistant-error .icon {
+  flex: none;
+}
+
+.assistant-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.assistant-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.assistant-suggestion {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.assistant-suggestion:active {
+  transform: scale(0.97);
+}
+
+.assistant-reset {
+  align-self: center;
+  margin-top: 6px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.assistant-compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.assistant-compose input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.assistant-compose input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.assistant-send {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
